@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Para Minha Mãe</title>
+    <div id="camada-coracoes"></div>
+    <style>
+        /* Configuração da camada de fundo */
+#camada-coracoes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Garante que fique ATRÁS do envelope */
+    pointer-events: none; /* Impede que os corações bloqueiem o clique no envelope */
+    overflow: hidden;
+}
+
+/* Estilo de cada coração individual */
+.coracao-bg {
+    position: absolute;
+    color: #ffb3c1; /* Cor rosa claro */
+    user-select: none;
+    animation: flutuar linear infinite;
+    pointer-events: none;
+}
+
+/* O movimento: começa abaixo da tela e termina acima dela */
+@keyframes flutuar {
+    0% { 
+        transform: translateY(110vh) rotate(0deg); 
+        opacity: 1; 
+    }
+    100% { 
+        transform: translateY(-10vh) rotate(360deg); 
+        opacity: 0; 
+    }
+}
+        :root {
+            --cor-fundo: #fff0f3;
+            --cor-envelope: #ff4d6d;
+            --cor-papel: #ffffff;
+        }
+
+        body {
+            background-color: var(--cor-fundo);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        #camada-coracoes {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .coracao-bg {
+            position: absolute;
+            color: #ffb3c1;
+            animation: flutuar linear infinite;
+        }
+
+        .container {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            cursor: pointer;
+            z-index: 10;
+            perspective: 1000px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: var(--cor-envelope);
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .tampa {
+            position: absolute;
+            top: 0;
+            width: 0; height: 0;
+            border-top: 100px solid var(--cor-envelope);
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            transform-origin: top;
+            -webkit-transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+            z-index: 20; 
+        }
+
+        .lacre {
+            position: absolute;
+            top: 75px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 25;
+            font-size: 30px;
+            transition: opacity 0.3s;
+        }
+
+        .carta {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            width: 260px;
+            height: 230px;
+            background: var(--cor-papel);
+            padding: 20px;
+            box-sizing: border-box;
+            transition: transform 0.7s ease-in-out, opacity 0.5s;
+            z-index: 5;
+            text-align: center;
+            border-radius: 5px;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Classes de abertura */
+        .aberto .tampa {
+            transform: rotateX(180deg);
+            -webkit-transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .aberto .lacre {
+            opacity: 0;
+        }
+
+        .aberto .carta {
+            transform: translateY(-180px);
+            -webkit-transform: translateY(-180px);
+            opacity: 1;
+            z-index: 15;
+        }
+
+        @keyframes flutuar {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="camada-coracoes"></div>
+
+    <div class="container" onclick="abrirCarta()">
+        <div class="lacre">❤️</div>
+        <div class="tampa"></div>
+        <div class="envelope-wrapper">
+            <div class="carta">
+                <h2 style="color: #590d22; margin: 0 0 10px 0; font-size: 1.2rem;">Feliz Dia das Mães! ❤️</h2>
+                <p style="color: #444; font-size: 0.9rem; line-height: 1.4;">
+                    Mãe, você é minha luz e meu porto seguro. Obrigado por todo amor!
+                </p>
+                <p style="margin-top: 15px; font-weight: bold; color: #ff4d6d;">Te amo muito!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function abrirCarta() {
+            document.querySelector('.container').classList.toggle('aberto');
+        }
+
+        function criarCoracoes() {
+            const container = document.getElementById('camada-coracoes');
+            const coracao = document.createElement('div');
+            coracao.className = 'coracao-bg';
+            coracao.innerHTML = '❤️';
+            coracao.style.left = Math.random() * 100 + 'vw';
+            coracao.style.top = '100vh';
+            coracao.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            coracao.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            container.appendChild(coracao);
+            setTimeout(() => { coracao.remove(); }, 6000);
+        }
+        setInterval(criarCoracoes, 500);
+        function criarCoracoes() {
+    const container = document.getElementById('camada-coracoes');
+    if (!container) return;
+
+    const coracao = document.createElement('div');
+    coracao.className = 'coracao-bg';
+    coracao.innerHTML = '❤️'; 
+    
+    // Posição horizontal aleatória (de 0 a 100% da largura da tela)
+    coracao.style.left = Math.random() * 100 + 'vw';
+    
+    // Tamanho aleatório para dar profundidade
+    coracao.style.fontSize = (Math.random() * 20 + 10) + 'px';
+    
+    // Velocidade aleatória para não subirem todos juntos
+    coracao.style.animationDuration = (Math.random() * 3 + 4) + 's';
+    
+    // Opacidade aleatória para alguns ficarem mais "longe" que outros
+    coracao.style.opacity = Math.random() * 0.7 + 0.3;
+    
+    container.appendChild(coracao);
+
+    // Remove do HTML após 6 segundos para não pesar o navegador
+    setTimeout(() => {
+        coracao.remove();
+    }, 6000);
+}
+
+// Cria um novo coração a cada 400 milissegundos
+setInterval(criarCoracoes, 400);
+    </script>
+</body>
+</html>
